@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Güncel Bakış — Haber Bülteni{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-mark">GB</span>
+                <span class="brand-text">Güncel Bakış</span>
+            </a>
+            <nav class="main-nav" aria-label="Ana menü">
+                <a href="{{ url_for('index') }}" class="{% if aktif_sayfa == 'anasayfa' %}active{% endif %}">Ana Sayfa</a>
+                <a href="{{ url_for('icerikler') }}" class="{% if aktif_sayfa == 'icerikler' %}active{% endif %}">İçerikler</a>
+                <a href="{{ url_for('ekle') }}" class="{% if aktif_sayfa == 'ekle' %}active{% endif %}">Ekle</a>
+                <a href="{{ url_for('hakkinda') }}" class="{% if aktif_sayfa == 'hakkinda' %}active{% endif %}">Hakkında</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Güncel Bakış Haber Bülteni &middot; BPR201 İnternet Tabanlı Programlama Final Projesi</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}İçerikler — Güncel Bakış Haber Bülteni{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Haber Bülteni İçerikleri</h1>
+    <p>Kayıtlı haberler veritabanından API üzerinden yüklenir. Başlığa göre anlık arama yapabilir veya rastgele bir haber öne çıkarabilirsiniz.</p>
+</section>
+
+<section class="search-panel" aria-label="Haber arama">
+    <div class="search-row">
+        <div class="search-field">
+            <label for="arama-kutusu">Başlığa göre ara</label>
+            <input
+                type="search"
+                id="arama-kutusu"
+                placeholder="Örn: yapay zekâ, güneş, bisiklet..."
+                autocomplete="off"
+            >
+        </div>
+        <div class="search-actions">
+            <button type="button" id="temizle-btn" class="btn btn-secondary">Temizle</button>
+            <button type="button" id="rastgele-btn" class="btn btn-primary">Rastgele Haber</button>
+        </div>
+    </div>
+    <p id="sonuc-sayaci" class="result-count" aria-live="polite">Yükleniyor...</p>
+</section>
+
+<div id="rastgele-kutu" class="random-highlight" hidden></div>
+
+<div id="kart-listesi" class="card-grid" aria-live="polite"></div>
+
+<p id="bos-mesaj" class="empty-state" hidden>
+    Aradığınız başlıkla eşleşen bir haber bulunamadı. Farklı bir kelime deneyebilir veya yeni haber ekleyebilirsiniz.
+</p>
+{% endblock %}

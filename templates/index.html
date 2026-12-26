@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Ana Sayfa — Güncel Bakış Haber Bülteni{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Dijital Haber Bülteni</p>
+    <h1>Güncel Bakış</h1>
+    <p class="hero-lead">
+        Teknoloji, bilim, kültür, spor ve gündem başlıklarını tek yerde toplamak ve ziyaretçilerin kendi haberlerini anında paylaşabilmesi için hazırlanmış sade bir haber bülteni.
+    </p>
+    <p class="target-audience">
+        <strong>Hedef kitle:</strong> Kısa, anlaşılır özetlerle gündemi takip etmek ve kendi haber notlarını paylaşmak isteyen tüm okuyucular.
+    </p>
+
+    <div class="hero-actions">
+        <a href="{{ url_for('icerikler') }}" class="btn btn-primary">Haberleri İncele</a>
+        <a href="{{ url_for('ekle') }}" class="btn btn-secondary">Yeni Haber Ekle</a>
+    </div>
+</section>
+
+<section class="stats-bar" aria-label="Bülten özeti">
+    <div class="stat-card">
+        <span class="stat-label">Toplam Kayıtlı Haber</span>
+        <span class="stat-value">{{ toplam }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Veri Kaynağı</span>
+        <span class="stat-value stat-text">SQLite + Flask API</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Katkı Durumu</span>
+        <span class="stat-value stat-text">Herkese Açık Ekleme</span>
+    </div>
+</section>
+
+{% if rastgele_haber %}
+<section class="featured-section">
+    <div class="section-head">
+        <h2>Sizin İçin Rastgele Seçilen Haber</h2>
+        <a href="{{ url_for('index') }}" class="text-link">Başka Haber Getir</a>
+    </div>
+    <article class="card featured-card">
+        <span class="card-meta">{{ rastgele_haber.bilgi }}</span>
+        <h3>{{ rastgele_haber.baslik }}</h3>
+        <p>{{ rastgele_haber.aciklama }}</p>
+        <div class="card-footer">
+            <span class="card-date">{{ rastgele_haber.olusturma }}</span>
+            <a href="{{ url_for('icerikler') }}" class="text-link">Tüm Haberlere Git &rarr;</a>
+        </div>
+    </article>
+</section>
+{% endif %}
+{% endblock %}

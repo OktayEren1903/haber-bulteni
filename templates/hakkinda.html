@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Hakkında — Güncel Bakış Haber Bülteni{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Hakkında</h1>
+    <p>Güncel Bakış Haber Bülteni'nin amacı, hazırlanma gerekçesi ve teknik yapısı.</p>
+</section>
+
+<section class="about-grid">
+    <article class="card">
+        <h2>Konuyu Seçme Gerekçesi</h2>
+        <p>
+            Günlük hayatta teknoloji, bilim, kültür, spor ve çevre gibi farklı alanlardaki gelişmeleri kısa ve dağınıklık olmadan okumak önemli bir ihtiyaç. Haber bülteni teması, hem ziyaretçilerin hızlıca arama yapabileceği hem de doğrudan yeni içerik ekleyerek dinamik biçimde büyütebileceği bir web uygulaması kurmaya çok uygundur.
+        </p>
+    </article>
+
+    <article class="card">
+        <h2>Ziyaretçiye Nasıl Yardımcı Olur?</h2>
+        <p>
+            Ziyaretçiler ana sayfada toplam haber sayısını ve rastgele seçilen bir öne çıkan haberi görebilir. İçerikler sayfasında yalnızca başlığa göre anlık filtreleme yaparak aradıkları konuya hızlıca ulaşabilir, Ekle sayfasından ise kendi haber özetlerini veritabanına kalıcı olarak kaydedebilirler.
+        </p>
+    </article>
+
+    <article class="card">
+        <h2>Teknik Yapı</h2>
+        <p>
+            Arka yüz Python ve Flask ile, veritabanı ise SQLite ile geliştirildi. Ön yüz sade HTML, CSS ve JavaScript kullanır; tüm içerikler <code>/api/icerikler</code> JSON API uçları üzerinden okunur ve yazılır.
+        </p>
+    </article>
+</section>
+{% endblock %}

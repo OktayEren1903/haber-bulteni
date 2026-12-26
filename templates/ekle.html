@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Haber Ekle — Güncel Bakış Haber Bülteni{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Yeni Haber Ekle</h1>
+    <p>Aşağıdaki formu doldurarak bültene yeni bir haber ekleyebilirsiniz. Eklenen kayıt SQLite veritabanına kalıcı olarak kaydedilir.</p>
+</section>
+
+<section class="form-panel">
+    <form id="haber-formu" novalidate>
+        <div class="form-group">
+            <label for="baslik">Haber Başlığı <span class="required">*</span></label>
+            <input
+                type="text"
+                id="baslik"
+                name="baslik"
+                maxlength="200"
+                placeholder="Örn: Şehir Kütüphanesinde Hafta Sonu Etkinlikleri Başladı"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="aciklama">Haber Özeti / Açıklaması <span class="required">*</span></label>
+            <textarea
+                id="aciklama"
+                name="aciklama"
+                rows="4"
+                placeholder="Haberin kısa ve anlaşılır özetini yazın..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="bilgi">Kategori ve Kaynak</label>
+            <input
+                type="text"
+                id="bilgi"
+                name="bilgi"
+                placeholder="Örn: Teknoloji • Muhabir Adı (boş bırakılırsa Genel)"
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Haberi Kaydet</button>
+            <a href="{{ url_for('icerikler') }}" class="btn btn-secondary">İçeriklere Dön</a>
+        </div>
+
+        <div id="form-mesaj" class="form-feedback" role="status" aria-live="polite" hidden></div>
+    </form>
+</section>
+{% endblock %}
