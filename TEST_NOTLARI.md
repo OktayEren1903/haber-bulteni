@@ -1,15 +1,15 @@
 # Test Notları (TEST_NOTLARI.md)
 
-Aşağıdaki senaryolar BPR201 final projesi şartnamesine göre hazırlanmış ve doğrulama amacıyla kaydedilmiştir. (Ekran görüntüleri `screenshots/` klasörüne eklendikten sonra ilgili satırlara dosya adları yazılabilir.)
+Testler 26.12.2026 tarihinde Claude tarafından başsız (headless) Chromium ile otomatik olarak çalıştırılmıştır. 05 ve 06 numaralı görüntüler bu çalıştırmadan alınmıştır.
 
-| No | Test girdisi | Beklenen sonuç | Gerçekleşen sonuç | Durum |
-|---|---|---|---|---|
-| T1 | İçerikler sayfasında bir başlığın ayırt edici bölümünü yazın (ör. `Bisiklet`) | Yalnızca eşleşen kartlar görünür; sayaç bu sayıya eşittir | Tarayıcı testinde kontrol edilecek (`screenshots/02_arama.png`) | Bekliyor |
-| T2 | Harf büyüklüğünü değiştirip kenarlara boşluk ekleyin (ör. `  BİSİKLET  `) | Aynı başlıklar eşleşir | Tarayıcı testinde kontrol edilecek | Bekliyor |
-| T3 | Hiçbir başlıkta olmayan bir ifade yazın (ör. `zzzzzz`) | Sayaç 0 olur ve boş sonuç mesajı görünür | Tarayıcı testinde kontrol edilecek (`screenshots/03_bos_sonuc.png`) | Bekliyor |
-| T4 | `Temizle` düğmesine basın; sonra yalnızca boşluk yazın | Her iki durumda da tüm kartlar görünür | Tarayıcı testinde kontrol edilecek | Bekliyor |
-| T5 | Her sayfadaki menü bağlantılarını (`Ana Sayfa`, `İçerikler`, `Ekle`, `Hakkında`) açın | Bağlantılar doğru sayfalara gider | Backend rota testinde doğrulandı (4 rota da `200 OK`) | Geçti |
-| T6 | Ekranı `390 px` genişliğe getirin; `Tab` ile gezinin | Yatay taşma olmaz; input ve düğmeye klavyeyle ulaşılır | Mobil görünüm ekran görüntüsünde kontrol edilecek (`screenshots/05_mobil_390.png`) | Bekliyor |
-| T7 | Ekle formundan yeni kart kaydedin, sayfayı yenileyin | Kart listede kalıcı olarak görünür | API ve DB testinde doğrulandı (`POST 201`, sonraki `GET 200`) | Geçti |
-| T8 | Sunucuyu durdurup yeniden başlatın | Önceki tüm kayıtlar SQLite'tan yeniden gelir | `create_app()` yeniden başlatma testinde doğrulandı; kayıt korundu | Geçti |
-| T9 | Başlığı boş bırakıp gönderin | Kayıt oluşmaz; hata mesajı görünür | API testinde doğrulandı (`400 Bad Request` ve JSON hata mesajı) | Geçti |
+| No | Test girdisi | Beklenen sonuç | Gerçekleşen sonuç | Durum | Ekran görüntüsü |
+|---|---|---|---|---|---|
+| T1 | “Bisiklet” yazıldı | Yalnızca eşleşen kartlar; sayaç eşit | 1 kart, sayaç 1 | Geçti | 02_arama.png |
+| T2 | “  BİSİKLET  ”, “  bisiklet ”, “BISIKLET” | Aynı başlıklar eşleşir | Üçünde de aynı 1 kart | Geçti | - |
+| T3 | “zzzzzz” yazıldı | Sayaç 0, boş sonuç mesajı | Sayaç 0, mesaj göründü | Geçti | 03_bos_sonuc.png |
+| T4 | Temizle; sonra yalnızca boşluk | Tüm kartlar görünür | İki durumda da 8 kart | Geçti | - |
+| T5 | 4 sayfadaki menü bağlantıları | Doğru sayfalara gider | 16 bağlantının adresi doğru, hepsi 200 | Geçti | - |
+| T6 | 390 px genişlik, Tab ile gezinme | Taşma yok; input ve düğmeye erişim | 4 sayfada taşma yok; odak çerçevesi görünür | Geçti | 05_mobil_390.png |
+| T7 | Formdan kayıt, sayfa yenileme | Kart kalıcı görünür | Yenileme sonrası 9. kart listede | Geçti | 06_yeni_kart.png |
+| T8 | Sunucu durdurulup başlatıldı | Kayıtlar SQLite’tan gelir | 9 kaydın tamamı aynı geldi | Geçti | - |
+| T9 | Boş başlıkla gönderme | Kayıt oluşmaz; hata mesajı | Mesaj göründü; API 400; kayıt sayısı değişmedi | Geçti | - |

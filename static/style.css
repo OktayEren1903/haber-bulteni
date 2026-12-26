@@ -489,6 +489,11 @@ textarea {
         align-items: stretch;
     }
 
+    /* Dikey dizilimde 240px temel değer yükseklik sayılmasın */
+    .search-field {
+        flex: 0 0 auto;
+    }
+
     .search-actions .btn,
     .hero-actions .btn,
     .form-actions .btn {
@@ -498,7 +503,8 @@ textarea {
 
 @media (max-width: 480px) {
     .container {
-        padding: 0 12px;
+        padding-left: 12px;
+        padding-right: 12px;
     }
 
     .header-inner {

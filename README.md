@@ -71,6 +71,32 @@ haber-bulteni/
 └── TEST_NOTLARI.md
 ```
 
+## Ekran Görüntüleri
+
+**Ana Sayfa: site adı, hedef kitle, içerik sayısı ve rastgele haber.**
+
+![Ana Sayfa: site adı, hedef kitle, içerik sayısı ve rastgele haber.](screenshots/01_ana_ekran.png)
+
+**İçerikler: “bisiklet” araması tek sonuç veriyor.**
+
+![İçerikler: “bisiklet” araması tek sonuç veriyor.](screenshots/02_arama.png)
+
+**Eşleşme yokken sayaç 0 ve boş sonuç mesajı.**
+
+![Eşleşme yokken sayaç 0 ve boş sonuç mesajı.](screenshots/03_bos_sonuc.png)
+
+**Ekle formu ve başarılı kayıt mesajı.**
+
+![Ekle formu ve başarılı kayıt mesajı.](screenshots/04_ekle.png)
+
+**Kaydedilen yeni kart, sayfa yenilendikten sonra listede.**
+
+![Kaydedilen yeni kart, sayfa yenilendikten sonra listede.](screenshots/06_yeni_kart.png)
+
+**390 px mobil görünüm.**
+
+![390 px mobil görünüm.](screenshots/05_mobil_390.png)
+
 ## GitHub
 
 https://github.com/OktayEren1903/haber-bulteni

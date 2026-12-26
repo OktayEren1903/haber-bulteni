@@ -76,6 +76,21 @@ static/style.css dosyasını haber bülteni temasına uygun olarak tasarla. 390 
 - **Karar:** Kabul edildi.
 - **Gerekçe:** Hem masaüstü hem mobil ekranda taşma olmadan okunaklı ve klavyeyle erişilebilir bir arayüz elde edildi.
 
+## Prompt 6: Şartname kontrolü, hata ayıklama ve eksikleri tamamlama
+
+- **Tarih:** 26.12.2026
+- **Araç:** Claude
+- **Amaç:** Projeyi şartnameye göre kontrol etmek ve eksikleri tamamlamak.
+- **Prompt tam metni:**
+
+```text
+kanka bunu şartnameye göre kontrol edip eksik varmı diye kontrol etsene eksik varsada tamamlarmısın
+```
+
+- **Yanıt özeti:** Mobilde arama alanının gereksiz uzaması ve 480 px altında üst/alt iç boşlukların silinmesi düzeltildi. T1–T9 çalıştırıldı; test notları, README, ekran görüntüleri ve rapor güncellendi.
+- **Karar:** Kabul edildi.
+- **Gerekçe:** Mobil düzendeki hatalar giderildi ve bekleyen test sonuçları kanıtlarıyla kaydedildi.
+
 ## Kod Açıklamaları
 
 ### 1. Event Listener (`static/script.js`)
